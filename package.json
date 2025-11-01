@@ -1,0 +1,29 @@
+{
+  "name": "prismvault",
+  "version": "1.0.0",
+  "description": "PrismVault - Premium FHE DeFi Platform combining confidential trading, secret fundraising, and encrypted vault management",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 3013",
+    "dev": "python -m http.server 3013",
+    "serve": "python -m http.server 3013"
+  },
+  "keywords": [
+    "frontend",
+    "blockchain",
+    "fhe",
+    "privacy",
+    "confidential",
+    "fundraising",
+    "trading"
+  ],
+  "author": "PrismVault Protocol Team",
+  "license": "UNLICENSED",
+  "dependencies": {},
+  "devDependencies": {},
+  "browserslist": [
+    "> 1%",
+    "last 2 versions",
+    "not dead"
+  ]
+}

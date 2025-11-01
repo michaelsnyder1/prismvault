@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PrismVault - Premium FHE DeFi Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="config.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body { 
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0a0a0f 0%, #1a1a2e 50%, #16213e 100%);
+            color: #e0e0e0;
+            overflow-x: hidden;
+        }
+        .premium-gradient {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #4facfe 75%, #00f2fe 100%);
+            background-size: 400% 400%;
+            animation: premium-flow 12s ease infinite;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+        }
+        .glow-effect {
+            box-shadow: 0 0 20px rgba(102, 126, 234, 0.3), 0 0 40px rgba(102, 126, 234, 0.1);
+        }
+        .premium-bg {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+        }
+        @keyframes premium-flow {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .float-animation {
+            animation: float 6s ease-in-out infinite;
+        }
+        @keyframes shimmer {
+            0% { background-position: -1000px 0; }
+            100% { background-position: 1000px 0; }
+        }
+        .shimmer {
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            background-size: 1000px 100%;
+            animation: shimmer 3s infinite;
+        }
+        .terminal-font {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .accent-text {
+            color: #8b5cf6;
+            text-shadow: 0 0 20px rgba(139, 92, 246, 0.5);
+        }
+        .btn-premium {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+        .btn-premium:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(102, 126, 234, 0.3);
+        }
+        .particle-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            overflow: hidden;
+        }
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: rgba(102, 126, 234, 0.5);
+            border-radius: 50%;
+            animation: particle-float 20s infinite;
+        }
+        @keyframes particle-float {
+            0% {
+                transform: translateY(100vh) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) translateX(100px);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen relative">
+    <!-- Animated Background -->
+    <div class="particle-bg">
+        <div class="particle" style="left: 10%; animation-delay: 0s;"></div>
+        <div class="particle" style="left: 20%; animation-delay: 2s;"></div>
+        <div class="particle" style="left: 30%; animation-delay: 4s;"></div>
+        <div class="particle" style="left: 40%; animation-delay: 6s;"></div>
+        <div class="particle" style="left: 50%; animation-delay: 8s;"></div>
+        <div class="particle" style="left: 60%; animation-delay: 10s;"></div>
+        <div class="particle" style="left: 70%; animation-delay: 12s;"></div>
+        <div class="particle" style="left: 80%; animation-delay: 14s;"></div>
+        <div class="particle" style="left: 90%; animation-delay: 16s;"></div>
+    </div>
+    
+    <!-- Navigation -->
+    <nav class="glass-effect border-b border-white/10 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center space-x-6">
+                    <h1 class="text-3xl font-bold premium-gradient">PrismVault</h1>
+                    <div class="terminal-font text-xs glass-effect px-4 py-2 rounded-full text-purple-400 border border-purple-400/30">
+                        FHE ENABLED
+                    </div>
+                </div>
+                <div class="flex items-center space-x-8">
+                    <nav class="hidden md:flex items-center space-x-6">
+                        <a href="fundraiser.html" class="text-gray-300 hover:text-purple-400 transition-colors font-medium">Fundraiser</a>
+                        <a href="trading.html" class="text-gray-300 hover:text-purple-400 transition-colors font-medium">Trading</a>
+                        <a href="wallet-setup.html" class="text-gray-300 hover:text-purple-400 transition-colors font-medium">Wallet</a>
+                    </nav>
+                    <div class="flex items-center space-x-3">
+                        <div class="w-2 h-2 bg-green-400 rounded-full pulse-neon"></div>
+                        <span class="terminal-font text-sm text-gray-400">SYSTEM ONLINE</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative z-10 pt-20 pb-32">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <div class="terminal-font text-purple-400/70 text-sm mb-6 tracking-wider">
+                    &gt; INITIALIZING PREMIUM FHE PROTOCOL...
+                </div>
+                <h1 class="text-7xl font-bold mb-8 premium-gradient leading-tight">
+                    PrismVault
+                </h1>
+                <div class="max-w-3xl mx-auto mb-12">
+                    <p class="text-2xl text-gray-300 mb-4 font-light">
+                        Premium Privacy-First DeFi Platform
+                    </p>
+                    <p class="text-lg text-gray-400 leading-relaxed">
+                        Experience the future of decentralized finance with fully homomorphic encryption.
+                        Trade, fundraise, and manage assets with complete privacy and security.
+                    </p>
+                </div>
+
+                <!-- Feature Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-6xl mx-auto mt-20">
+                    <!-- Secret Fundraiser Card -->
+                    <div class="glass-effect rounded-2xl p-8 card-hover border-l-4 border-purple-500">
+                        <div class="text-5xl mb-6 float-animation">🕵️</div>
+                        <h3 class="text-2xl font-bold accent-text mb-4">Secret Fundraiser</h3>
+                        <div class="text-gray-400 text-sm mb-6 space-y-2 text-left">
+                            <div class="flex items-center space-x-2">
+                                <span class="text-purple-400">✓</span>
+                                <span>Encrypted contribution amounts</span>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <span class="text-purple-400">✓</span>
+                                <span>Anonymous participant tracking</span>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <span class="text-purple-400">✓</span>
+                                <span>Zero-knowledge validation</span>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <span class="text-purple-400">✓</span>
+                                <span>Privacy-preserving campaigns</span>
+                            </div>
+                        </div>
+                        <a href="fundraiser.html" class="block w-full btn-premium text-white py-4 px-6 rounded-xl font-bold text-center">
+                            Launch Campaign →
+                        </a>
+                    </div>
+
+                    <!-- Confidential Trading Card -->
+                    <div class="glass-effect rounded-2xl p-8 card-hover border-l-4 border-cyan-500">
+                        <div class="text-5xl mb-6 float-animation" style="animation-delay: 1s;">💎</div>
+                        <h3 class="text-2xl font-bold text-cyan-400 mb-4">Confidential Trading</h3>
+                        <div class="text-gray-400 text-sm mb-6 space-y-2 text-left">
+                            <div class="flex items-center space-x-2">
+                                <span class="text-cyan-400">✓</span>
+                                <span>Encrypted order books</span>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <span class="text-cyan-400">✓</span>
+                                <span>Anonymous trade matching</span>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <span class="text-cyan-400">✓</span>
+                                <span>Hidden balance system</span>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <span class="text-cyan-400">✓</span>
+                                <span>Private transaction history</span>
+                            </div>
+                        </div>
+                        <a href="trading.html" class="block w-full bg-gradient-to-r from-cyan-500 to-blue-500 text-white py-4 px-6 rounded-xl font-bold text-center hover:from-cyan-600 hover:to-blue-600 transition-all shadow-lg">
+                            Start Trading →
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technical Specifications -->
+    <section class="relative z-10 border-t border-white/10 py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-5xl font-bold premium-gradient mb-4">Technical Excellence</h2>
+                <p class="text-gray-400 text-lg">
+                    Advanced cryptographic protocols and zero-knowledge architecture
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <div class="glass-effect rounded-xl p-8 text-center card-hover">
+                    <div class="text-4xl mb-4">⚡</div>
+                    <h4 class="font-bold mb-2 terminal-font text-purple-400">FHE SPEED</h4>
+                    <div class="text-gray-400 text-sm terminal-font">&lt;100ms encryption</div>
+                </div>
+                <div class="glass-effect rounded-xl p-8 text-center card-hover">
+                    <div class="text-4xl mb-4">🛡️</div>
+                    <h4 class="font-bold mb-2 terminal-font text-purple-400">ZERO LEAKAGE</h4>
+                    <div class="text-gray-400 text-sm terminal-font">Perfect secrecy</div>
+                </div>
+                <div class="glass-effect rounded-xl p-8 text-center card-hover">
+                    <div class="text-4xl mb-4">🌐</div>
+                    <h4 class="font-bold mb-2 terminal-font text-purple-400">WEB3 READY</h4>
+                    <div class="text-gray-400 text-sm terminal-font">MetaMask compatible</div>
+                </div>
+                <div class="glass-effect rounded-xl p-8 text-center card-hover">
+                    <div class="text-4xl mb-4">🔬</div>
+                    <h4 class="font-bold mb-2 terminal-font text-purple-400">BATTLE TESTED</h4>
+                    <div class="text-gray-400 text-sm terminal-font">Audit ready</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Protocol Information -->
+    <section class="relative z-10 border-t border-white/10 py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <div class="glass-effect rounded-2xl p-10">
+                    <h3 class="text-3xl font-bold accent-text mb-6">Encryption Protocol</h3>
+                    <div class="space-y-4 text-gray-300">
+                        <div class="flex items-start space-x-3">
+                            <span class="text-purple-400 text-xl">●</span>
+                            <span>Fully Homomorphic Encryption using Zama's FHEVM protocol</span>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <span class="text-purple-400 text-xl">●</span>
+                            <span>Client-side encryption with browser-based key generation</span>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <span class="text-purple-400 text-xl">●</span>
+                            <span>Zero-knowledge proof validation for transaction integrity</span>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <span class="text-purple-400 text-xl">●</span>
+                            <span>Homomorphic computations on encrypted data sets</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass-effect rounded-2xl p-10">
+                    <h3 class="text-3xl font-bold accent-text mb-6">Network Status</h3>
+                    <div class="space-y-4 terminal-font">
+                        <div class="flex justify-between py-2 border-b border-white/10">
+                            <span class="text-gray-400">NETWORK:</span>
+                            <span class="text-purple-400">ETHEREUM SEPOLIA</span>
+                        </div>
+                        <div class="flex justify-between py-2 border-b border-white/10">
+                            <span class="text-gray-400">CHAIN_ID:</span>
+                            <span class="text-purple-400">11155111</span>
+                        </div>
+                        <div class="flex justify-between py-2 border-b border-white/10">
+                            <span class="text-gray-400">FHE_VERSION:</span>
+                            <span class="text-purple-400">ZAMA V0.5.0</span>
+                        </div>
+                        <div class="flex justify-between py-2 border-b border-white/10">
+                            <span class="text-gray-400">ENCRYPTION:</span>
+                            <span class="text-green-400 pulse-neon">ACTIVE</span>
+                        </div>
+                        <div class="flex justify-between py-2">
+                            <span class="text-gray-400">PRIVACY_LEVEL:</span>
+                            <span class="text-purple-400">MAXIMUM</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="relative z-10 border-t border-white/10 glass-effect mt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="flex justify-between items-center flex-wrap gap-4">
+                <div class="text-gray-400 text-sm">
+                    © 2024 PrismVault Protocol • Powered by Zama FHE • Premium Privacy DeFi
+                </div>
+                <div class="flex space-x-6">
+                    <a href="https://docs.zama.ai/fhevm" target="_blank" class="text-gray-400 hover:text-purple-400 transition-colors text-sm">
+                        Documentation
+                    </a>
+                    <a href="https://sepolia.etherscan.io/" target="_blank" class="text-gray-400 hover:text-purple-400 transition-colors text-sm">
+                        Explorer
+                    </a>
+                    <a href="https://sepoliafaucet.com/" target="_blank" class="text-gray-400 hover:text-purple-400 transition-colors text-sm">
+                        Faucet
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
